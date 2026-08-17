@@ -1,0 +1,6 @@
+{
+  "name": "RYSA COMMUNITY LIBRARY SYSTEM",
+  "description": "A modern, AI-powered Library Management System for students, librarians, and administrators featuring QR/barcode scanning, borrowing, inventory, fines, reports, and AI assistant.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

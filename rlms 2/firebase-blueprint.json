@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "Book": {
+      "title": "Book",
+      "description": "Library book catalog item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "isbn": { "type": "string" },
+        "barcode": { "type": "string" },
+        "qrCode": { "type": "string" },
+        "title": { "type": "string", "maxLength": 300 },
+        "subtitle": { "type": "string" },
+        "author": { "type": "string", "maxLength": 200 },
+        "publisher": { "type": "string" },
+        "category": { "type": "string" },
+        "shelfId": { "type": "string" },
+        "shelfNumber": { "type": "string" },
+        "shelfSection": { "type": "string" },
+        "shelfFloor": { "type": "string" },
+        "edition": { "type": "string" },
+        "language": { "type": "string" },
+        "pages": { "type": "number" },
+        "publicationYear": { "type": "number" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string" },
+        "totalCopies": { "type": "number" },
+        "availableCopies": { "type": "number" },
+        "coverUrl": { "type": "string" },
+        "condition": { "type": "string" },
+        "addedAt": { "type": "string" },
+        "borrowingCount": { "type": "number" }
+      },
+      "required": ["id", "title", "author", "isbn", "status", "category"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Library book category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "bookCount": { "type": "number" },
+        "description": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "name", "code"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student library member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "admissionNo": { "type": "string" },
+        "fullName": { "type": "string" },
+        "passportPhoto": { "type": "string" },
+        "department": { "type": "string" },
+        "course": { "type": "string" },
+        "year": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "nationalId": { "type": "string" },
+        "status": { "type": "string" },
+        "booksBorrowedCount": { "type": "number" },
+        "outstandingFines": { "type": "number" },
+        "qrCode": { "type": "string" },
+        "memberSince": { "type": "string" },
+        "readingPoints": { "type": "number" }
+      },
+      "required": ["id", "admissionNo", "fullName", "email"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Library staff member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "staffNo": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "department": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastLogin": { "type": "string" },
+        "passwordHash": { "type": "string" }
+      },
+      "required": ["id", "staffNo", "fullName", "email", "gender"]
+    },
+    "Borrowing": {
+      "title": "Borrowing",
+      "description": "Borrowing transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "bookIsbn": { "type": "string" },
+        "bookCover": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentAdmissionNo": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "returnDate": { "type": "string" },
+        "status": { "type": "string" },
+        "issuedBy": { "type": "string" },
+        "fineAmount": { "type": "number" },
+        "isFinePaid": { "type": "boolean" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "bookId", "studentId", "issueDate", "dueDate", "status"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Book reservation record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "reservedAt": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "status": { "type": "string" },
+        "queuePosition": { "type": "number" }
+      },
+      "required": ["id", "bookId", "studentId", "status"]
+    },
+    "Fine": {
+      "title": "Fine",
+      "description": "Library fine record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "borrowingId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "amount": { "type": "number" },
+        "reason": { "type": "string" },
+        "dateAssigned": { "type": "string" },
+        "isPaid": { "type": "boolean" },
+        "paidAt": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "receiptNo": { "type": "string" }
+      },
+      "required": ["id", "studentId", "amount", "reason", "isPaid"]
+    },
+    "Shelf": {
+      "title": "Shelf",
+      "description": "Physical shelf location record in RLMS central inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 200 },
+        "code": { "type": "string", "maxLength": 50 },
+        "floor": { "type": "string", "maxLength": 100 },
+        "section": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "capacity": { "type": "number" },
+        "currentBookCount": { "type": "number" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "code", "floor", "section", "status"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "System notification message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["id", "title", "message", "type", "isRead"]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Student attendance check-in/out log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "membershipNo": { "type": "string" },
+        "admissionNo": { "type": "string" },
+        "studentName": { "type": "string" },
+        "department": { "type": "string" },
+        "course": { "type": "string" },
+        "entryDate": { "type": "string" },
+        "entryTime": { "type": "string" },
+        "entryTimestamp": { "type": "number" },
+        "exitTime": { "type": "string" },
+        "exitTimestamp": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "durationFormatted": { "type": "string" },
+        "status": { "type": "string" },
+        "recordedBy": { "type": "string" }
+      },
+      "required": ["id", "studentId", "entryDate", "entryTime", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System audit log record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "ipAddress": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userName", "action", "details"]
+    },
+    "LibrarySettings": {
+      "title": "LibrarySettings",
+      "description": "Library system settings",
+      "type": "object",
+      "properties": {
+        "libraryName": { "type": "string" },
+        "libraryCode": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "maxBooksPerStudent": { "type": "number" },
+        "borrowDurationDays": { "type": "number" },
+        "dailyFineRate": { "type": "number" },
+        "academicYear": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "lostBookMultiplier": { "type": "number" },
+        "damagedBookFee": { "type": "number" },
+        "currencySymbol": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "themeMode": { "type": "string" },
+        "isFirstTimeSetupComplete": { "type": "boolean" }
+      },
+      "required": ["libraryName", "libraryCode"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Full system database backup snapshot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string" },
+        "type": { "type": "string" },
+        "sizeFormatted": { "type": "string" },
+        "totalRecords": { "type": "number" },
+        "recordCounts": { "type": "object" },
+        "createdBy": { "type": "string" },
+        "data": { "type": "object" },
+        "errorMessage": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "status", "type"]
+    }
+  },
+  "firestore": {
+    "/books/{bookId}": {
+      "schema": "#/entities/Book",
+      "description": "Collection of books in the library catalog"
+    },
+    "/categories/{categoryId}": {
+      "schema": "#/entities/Category",
+      "description": "Book categories and disciplines"
+    },
+    "/students/{studentId}": {
+      "schema": "#/entities/Student",
+      "description": "Student library members"
+    },
+    "/staff/{staffId}": {
+      "schema": "#/entities/Staff",
+      "description": "Library staff and administrators"
+    },
+    "/borrowings/{borrowingId}": {
+      "schema": "#/entities/Borrowing",
+      "description": "Circulation borrowing records"
+    },
+    "/reservations/{reservationId}": {
+      "schema": "#/entities/Reservation",
+      "description": "Book reservations queue"
+    },
+    "/fines/{fineId}": {
+      "schema": "#/entities/Fine",
+      "description": "Library fines and payments"
+    },
+    "/shelves/{shelfId}": {
+      "schema": "#/entities/Shelf",
+      "description": "Physical shelf inventory"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "#/entities/NotificationItem",
+      "description": "System notifications"
+    },
+    "/attendanceLogs/{attendanceId}": {
+      "schema": "#/entities/AttendanceLog",
+      "description": "Student attendance entry and exit logs"
+    },
+    "/auditLogs/{auditId}": {
+      "schema": "#/entities/AuditLog",
+      "description": "System operational and security audit logs"
+    },
+    "/settings/{settingId}": {
+      "schema": "#/entities/LibrarySettings",
+      "description": "Library configuration and settings"
+    },
+    "/backups/{backupId}": {
+      "schema": "#/entities/BackupRecord",
+      "description": "Database backup snapshots for data recovery"
+    }
+  }
+}

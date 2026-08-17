@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default catch-all deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Books collection
+    match /books/{bookId} {
+      allow read, write: if true;
+    }
+
+    // Categories collection
+    match /categories/{categoryId} {
+      allow read, write: if true;
+    }
+
+    // Students collection
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Staff collection (Librarians)
+    match /staff/{staffId} {
+      allow read, write: if true;
+    }
+
+    // Password resets collection
+    match /passwordResets/{resetId} {
+      allow read, write: if true;
+    }
+
+    // Borrowings collection
+    match /borrowings/{borrowingId} {
+      allow read, write: if true;
+    }
+
+    // Reservations collection
+    match /reservations/{reservationId} {
+      allow read, write: if true;
+    }
+
+    // Fines collection
+    match /fines/{fineId} {
+      allow read, write: if true;
+    }
+
+    // Shelves collection
+    match /shelves/{shelfId} {
+      allow read, write: if true;
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+
+    // AuditLogs collection
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // AttendanceLogs collection
+    match /attendanceLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Settings collection
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Backups collection
+    match /backups/{backupId} {
+      allow read, write: if true;
+    }
+
+    // Connection test document
+    match /_connection_test/{docId} {
+      allow read: if true;
+    }
+  }
+}
